@@ -5,3 +5,10 @@ try {
 } catch {
   document.documentElement.dataset.theme = 'light';
 }
+// Внутри Telegram его файл просим сразу, вместе со страницей: магазин ждёт его перед первым экраном. Адрес тот же, что в src/lib/telegram.js.
+if (window.TelegramWebviewProxy || /tgWebApp(?:Data|Version|Platform)=/.test(location.href)) {
+  const script = document.createElement('script');
+  script.src = 'https://telegram.org/js/telegram-web-app.js';
+  script.async = true;
+  document.head.append(script);
+}
